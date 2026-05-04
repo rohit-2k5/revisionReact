@@ -1,0 +1,96 @@
+:root{
+  --bg: #ffffff;
+  --nav-surface: #f7f9fb;
+  --border: #e6eef6;
+  --text: #102027;
+  --muted: #64707a;
+  --accent-a: #0ea5a4; /* teal */
+  --accent-b: #3178f2; /* blue */
+  --radius:10px;
+}
+
+.navbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:10px 18px;
+  background: linear-gradient(180deg,var(--nav-surface),var(--bg));
+  border-radius:10px;
+  color:var(--text);
+  border:1px solid var(--border);
+  /* stronger, layered shadow for clearer elevation */
+  box-shadow: 0 26px 60px rgba(16,32,39,0.16), 0 10px 30px rgba(16,32,39,0.10), inset 0 -1px 0 rgba(255,255,255,0.02);
+}
+
+.navbar-left{display:flex;align-items:center;gap:12px}
+
+.app-name{
+  margin:0;
+  font-size:18px;
+  font-weight:700;
+  letter-spacing:-0.3px;
+  background: linear-gradient(90deg,var(--accent-b),var(--accent-a));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  cursor: pointer;
+  transition: transform .12s ease, opacity .12s ease;
+}
+.app-name:hover{
+  opacity: 0.95;
+}
+
+.navbar-right{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-right:18px; /* keep buttons off the edge */
+}
+
+.btn{
+  border:0;
+  outline:0;
+  padding:8px 14px;
+  border-radius:8px;
+  cursor:pointer;
+  font-weight:600;
+  font-size:13px;
+  transition: transform .12s ease, box-shadow .16s ease, background .14s ease, color .12s ease;
+}
+
+.btn:active{transform:translateY(1px)}
+
+/* Login button: outline style on light background */
+.btn-login{
+  background: transparent;
+  color: var(--accent-b);
+  border:1px solid rgba(49,120,242,0.14);
+  box-shadow:none;
+}
+.btn-login:hover, .btn-login:focus{
+  background: rgba(49,120,242,0.06);
+  color: #fff;
+  background: linear-gradient(90deg,var(--accent-b),var(--accent-a));
+  box-shadow: 0 8px 22px rgba(49,120,242,0.08);
+}
+
+/* Sign in button: filled accent */
+.btn-signin{
+  background: linear-gradient(90deg,var(--accent-a),var(--accent-b));
+  color: #fff;
+  box-shadow: 0 8px 24px rgba(16,32,39,0.06);
+  border: none;
+}
+.btn-signin:hover, .btn-signin:focus{
+  transform: translateY(-1px);
+  box-shadow: 0 12px 30px rgba(49,120,242,0.08);
+}
+
+/* small screens */
+@media (max-width:520px){
+  .app-name{font-size:16px}
+  .navbar{padding:8px 12px}
+  .navbar-right{margin-right:12px}
+  .btn{padding:7px 10px;font-size:12px}
+}
