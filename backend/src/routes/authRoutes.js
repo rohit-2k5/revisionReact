@@ -2,14 +2,17 @@ import express from "express";
 const router = express.Router();
 
 
-import Signin from "./controller/signin";
-import Login from "./controller/Login";
+import { Signin, Login, Logout } from "../controller/authController.js";
 
 
 // signin
-router.post('/signup', Signin);
+router.post('/signin',Signin);
 
 // login 
 router.post('/login', Login);
 
-module.exports = router;
+// logout
+router.get('/logout', Logout);
+
+
+export default router;

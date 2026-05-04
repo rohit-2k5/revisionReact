@@ -1,9 +1,32 @@
-import React from "react";
 import "../styles/signin.css";
+
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import axios from "axios";
 
 function SignIn() {
   const navigate = useNavigate();
+
+  const [fullName, setFullName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+
+  const handleSignupSubmit = async(e) => {
+    e.preventDefault();
+
+    try{
+      const res = await axios.post("http://localhost:3000/Signin", {
+        fullName,
+        email,
+        password
+      })
+
+      console.log(res);
+    }
+    catch(e){
+      console.log(e);
+    } 
+  }
 
   return (
     <div className="signin">
@@ -11,32 +34,37 @@ function SignIn() {
         <h2>Sign in</h2>
         <p className="subtitle">Create your account — please enter your details</p>
 
-        <form onSubmit={(e) => {
-          e.preventDefault();
-          const form = e.target;
-          const name = form.name.value;
-          const email = form.email.value;
-          const password = form.password.value;
-          console.log({ name, email, password });
-          // TODO: replace with real submit handler (API call)
-        }}>
-          <input type="text" name="name" placeholder="Full name" required />
-          <input type="email" name="email" placeholder="Email" required />
-          <input type="password" name="password" placeholder="Password" required />
+        <form onSubmit={handleSignupSubmit}>
+          <input 
+            type="text" 
+            name="name" 
+            placeholder="Full name" 
+            required
+            onChange={(e) => setFullName(e.target.value)}
+          />
+
+          <input 
+            type="email" 
+            name="email" 
+            placeholder="Email" 
+            required
+            onChange={(e) => setEmail(e.target.value)}
+          />
+
+          <input 
+            type="password" 
+            name="password" 
+            placeholder="Password" 
+            required
+            onChange={(e) => setPassword(e.target.value)}
+          />
 
           <div className="actions">
             <button type="submit" className="btn">Sign In</button>
-            <button
-              type="button"
-              className="btn ghost"
-              onClick={() => navigate("/")}
-            >
-              Cancel
-            </button>
           </div>
         </form>
 
-        <p className="meta" style={{marginTop:12}}>
+        <p className="meta">
           Already a user?{' '}
           <button type="button" className="btn ghost" onClick={() => navigate("/login")}>Login</button>
         </p>

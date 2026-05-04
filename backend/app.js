@@ -1,14 +1,33 @@
 import dotenv from "dotenv";
 dotenv.config();
 
+import authRoutes from "./src/routes/authRoutes.js";
+
 import express from "express";
 import mongoose from "mongoose";
+import cors from "cors";    
+import cookieParser from "cookie-parser";
 
 const app = express();
-const port = 3000;
+const port = process.env.PORT;
 const DBurl = process.env.DB_URL;
 
+app.use(express.json());
+app.use(express.urlencoded({extended: true}));
+app.use(cookieParser());
+
+
 // cors setup 
+app.use(cors({
+    origin: "http://localhost:5173",
+    methods: ["GET", "POST", "PUT", "DELETE"],
+    credentials: true,
+}))
+
+
+// using auth routes
+app.use("/api/auth", authRoutes);
+
 
 
 // database connection
