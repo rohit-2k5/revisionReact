@@ -26,6 +26,11 @@ function LogIn() {
             </button>
           </div>
         </form>
+
+        <p className="meta">
+          Don't have an account?{' '}
+          <button type="button" className="btn ghost" onClick={() => navigate("/signin")}>Sign in</button>
+        </p>
       </div>
     </div>
   )

@@ -8,7 +8,7 @@ import Navbar from "./component/Navbar";
 import { BrowserRouter, Routes, Route} from "react-router-dom";
 
 // another component
-import LogIn from "./pages/Login.jsx";
+import LogIn from "./pages/LogIn.jsx";
 import SignIn from "./pages/SignIn.jsx"
 
 

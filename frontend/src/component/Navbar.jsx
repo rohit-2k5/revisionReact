@@ -19,7 +19,7 @@ export default function Navbar() {
 
                 <button 
                     className="btn btn-signin"
-                    
+                    onClick={() => navigate('/signin')}
                     >
                     Sign In
                 </button>
