@@ -6,6 +6,7 @@ import { store } from './app/store'
 import Navbar from "./component/Navbar";
 
 import { BrowserRouter, Routes, Route} from "react-router-dom";
+import { Toaster } from "react-hot-toast";
 
 // another component
 import LogIn from "./pages/LogIn.jsx";
@@ -19,6 +20,7 @@ function App() {
     <Provider store={store}>
       <BrowserRouter>
         <Navbar/>
+        <Toaster position="top-right" />
         <Routes>
           <Route path={'/'} element={<Home/>} />
           <Route path={'/login'} element={<LogIn/>} />

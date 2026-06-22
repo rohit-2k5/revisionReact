@@ -3,6 +3,7 @@ import "../styles/signin.css";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
+import toast from "react-hot-toast";
 
 function SignIn() {
   const navigate = useNavigate();
@@ -15,13 +16,24 @@ function SignIn() {
     e.preventDefault();
 
     try{
-      const res = await axios.post("http://localhost:3000/Signin", {
+      const res = await axios.post("http://localhost:8000/api/auth/Signin", {
         fullName,
         email,
         password
       })
 
+      if(!res.data.status){
+        toast.error(res.data.message, {duration: 4000}); 
+        return;
+      }
+        
+
+      setFullName("");
+      setEmail("");
+      setPassword("");
       console.log(res);
+      toast.success(res.data.message, {duration: 4000});
+      
     }
     catch(e){
       console.log(e);
@@ -40,6 +52,7 @@ function SignIn() {
             name="name" 
             placeholder="Full name" 
             required
+            value={fullName}
             onChange={(e) => setFullName(e.target.value)}
           />
 
@@ -48,6 +61,7 @@ function SignIn() {
             name="email" 
             placeholder="Email" 
             required
+            value={email}
             onChange={(e) => setEmail(e.target.value)}
           />
 
@@ -56,6 +70,7 @@ function SignIn() {
             name="password" 
             placeholder="Password" 
             required
+            value={password}
             onChange={(e) => setPassword(e.target.value)}
           />
 
